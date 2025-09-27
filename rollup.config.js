@@ -2,6 +2,7 @@ import typescript from '@rollup/plugin-typescript';
 import resolve from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
 import dts from 'rollup-plugin-dts';
+import terser from '@rollup/plugin-terser';
 
 export default [
   {
@@ -10,12 +11,12 @@ export default [
       {
         file: 'dist/index.js',
         format: 'cjs',
-        sourcemap: true,
+        sourcemap: false,
       },
       {
         file: 'dist/index.esm.js',
         format: 'esm',
-        sourcemap: true,
+        sourcemap: false,
       },
     ],
     plugins: [
@@ -26,6 +27,7 @@ export default [
         declaration: true,
         declarationDir: 'dist',
       }),
+      terser(), // 添加代码压缩插件
     ],
   },
   {
