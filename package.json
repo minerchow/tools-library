@@ -3,19 +3,19 @@
   "name": "tools-library",
   "version": "1.0.0",
   "description": "一个使用 rollup 和 TypeScript 构建的工具方法库",
-  "main": "dist/index.js",
-  "module": "dist/index.esm.js",
-  "types": "dist/index.d.ts",
+  "main": "build/index.js",
+  "module": "build/index.esm.js",
+  "types": "build/index.d.ts",
   "files": [
-    "dist",
+    "build",
     "package.json",
     "LICENSE"
   ],
   "scripts": {
-    "build": "rimraf dist && rollup -c",
-    "dev": "rollup -c -w",
-    "example:dev": "cd examples && npm run dev",
-    "example:build": "cd examples && npm run build"
+    "tool:build": "rimraf build && rollup -c",
+    "tool:dev": "rollup -c -w",
+    "dev": "cd examples && npm run dev",
+    "build": "cd examples && npm run build"
   },
   "keywords": [
     "tools",
@@ -34,6 +34,7 @@
     "rimraf": "^6.0.1",
     "rollup": "^4.9.1",
     "rollup-plugin-dts": "^6.1.0",
+    "tslib": "^2.8.1",
     "typescript": "^5.3.3"
   }
 }

@@ -9,12 +9,12 @@ export default [
     input: 'src/index.ts',
     output: [
       {
-        file: 'dist/index.js',
+        file: 'build/index.js',
         format: 'cjs',
         sourcemap: false,
       },
       {
-        file: 'dist/index.esm.js',
+        file: 'build/index.esm.js',
         format: 'esm',
         sourcemap: false,
       },
@@ -25,7 +25,7 @@ export default [
       typescript({
         tsconfig: './tsconfig.json',
         declaration: true,
-        declarationDir: 'dist',
+        declarationDir: 'build',
       }),
       terser(), // 添加代码压缩插件
     ],
@@ -33,7 +33,7 @@ export default [
   {
     input: 'src/index.ts',
     output: [{
-      file: 'dist/index.d.ts',
+      file: 'build/index.d.ts',
       format: 'esm'
     }],
     plugins: [dts()],

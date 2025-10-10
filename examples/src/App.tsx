@@ -1,37 +1,36 @@
 // 使用 React 的 JSX Transform，不需要显式导入 React
-import { 
-  truncate, 
-  capitalize, 
-  camelToKebab, 
-  kebabToCamel,
-  removeSpace,
-  unique,
+import {
+  camelToKebab,
+  capitalize,
   chunk,
-  findIndex,
-  shuffle,
-  difference,
-  deepClone,
-  merge,
-  values,
-  isEmptyObject,
-  objectToQueryString,
-  formatNumber,
   clamp,
-  random,
-  round,
-  isInteger,
-  formatDate,
   daysBetween,
+  deepClone,
+  difference,
+  endOfDay,
+  formatDate,
+  formatNumber,
+  isEmptyObject,
+  isInteger,
   isToday,
+  kebabToCamel,
+  merge,
+  objectToQueryString,
+  random,
+  removeSpace,
+  round,
+  shuffle,
   startOfDay,
-  endOfDay
+  truncate,
+  unique,
+  values
 } from 'tools-library';
-
+import './app.scss';
 const App: React.FC = () => {
   // 字符串工具示例
   const stringExample = (
     <div>
-      <h3>字符串工具</h3>
+      <h3 className='title'>字符串工具</h3>
       <p>truncate('Hello World', 5): {truncate('Hello World', 5)}</p>
       <p>capitalize('hello'): {capitalize('hello')}</p>
       <p>camelToKebab('helloWorld'): {camelToKebab('helloWorld')}</p>
@@ -44,7 +43,7 @@ const App: React.FC = () => {
   // 数组工具示例
   const arrayExample = (
     <div>
-      <h3>数组工具</h3>
+      <h3 className='title'>数组工具</h3>
       <p>unique([1, 2, 2, 3, 4, 4, 5]): [{unique([1, 2, 2, 3, 4, 4, 5])}]</p>
       <p>chunk([1, 2, 3, 4, 5, 6], 2): {JSON.stringify(chunk([1, 2, 3, 4, 5, 6], 2))}</p>
       {/* <p>findIndex([1, 2, 3, 4, 5], item => item > 3): {findIndex([1, 2, 3, 4, 5], (item) => item > 3)}</p> */}
@@ -60,7 +59,7 @@ const App: React.FC = () => {
   
   const objectExample = (
     <div>
-      <h3>对象工具</h3>
+      <h3 className='title'>对象工具</h3>
       <p>deepClone: {JSON.stringify(clonedObj)}</p>
       <p>merge({JSON.stringify({ a: 1 })}, {JSON.stringify({ b: 2 })}): {JSON.stringify(mergedObj)}</p>
       <p>values({JSON.stringify({ a: 1, b: 2 })}): [{values({ a: 1, b: 2 })}]</p>
@@ -72,7 +71,7 @@ const App: React.FC = () => {
   // 数字工具示例
   const numberExample = (
     <div>
-      <h3>数字工具</h3>
+      <h3 className='title'>数字工具</h3>
       <p>formatNumber(1234567): {formatNumber(1234567)}</p>
       <p>clamp(15, 0, 10): {clamp(15, 0, 10)}</p>
       <p>random(1, 10): {random(1, 10)}</p>
@@ -87,7 +86,7 @@ const App: React.FC = () => {
   
   const dateExample = (
     <div>
-      <h3>日期工具</h3>
+      <h3 className='title'>日期工具</h3>
       <p>formatDate(now, 'YYYY-MM-DD HH:mm:ss'): {formatDate(now, 'YYYY-MM-DD HH:mm:ss')}</p>
       <p>daysBetween(yesterday, now): {daysBetween(yesterday, now)}</p>
       <p>isToday(now): {isToday(now).toString()}</p>
@@ -98,17 +97,14 @@ const App: React.FC = () => {
 
   return (
     <div style={{
-      maxWidth: '800px',
-      margin: '0 auto',
-      padding: '20px',
       fontFamily: 'Arial, sans-serif'
-    }}>
+    }} className='container'>
       <h1>工具库示例</h1>
-      <div style={{ marginBottom: '30px' }}>{stringExample}</div>
-      <div style={{ marginBottom: '30px' }}>{arrayExample}</div>
-      <div style={{ marginBottom: '30px' }}>{objectExample}</div>
-      <div style={{ marginBottom: '30px' }}>{numberExample}</div>
-      <div style={{ marginBottom: '30px' }}>{dateExample}</div>
+      <div className='row'>{stringExample}</div>
+      <div className='row'>{arrayExample}</div>
+      <div className='row'>{objectExample}</div>
+      <div className='row'>{numberExample}</div>
+      <div className='row'>{dateExample}</div>
     </div>
   );
 };
